@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFAQ | AI-Powered FAQ Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">S</div>
+    <div><strong>SmartFAQ</strong><span>AI-powered student helpdesk</span></div>
+    <div class="status"><i></i> Assistant online</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-heading">YOUR HELP DESK</div>
+      <h1>Questions, answered.</h1>
+      <p class="muted">Ask about admissions, fees, exams, attendance, hostel facilities and more.</p>
+      <div class="info-card">
+        <div class="info-icon">✦</div>
+        <div><b>How SmartFAQ works</b><p>Your question is compared with the FAQ knowledge base using TF-IDF and cosine similarity.</p></div>
+      </div>
+      <div class="side-heading suggestions-title">TRY ASKING</div>
+      <div class="suggestions">
+        {% for question in suggestions %}
+          <button class="suggestion" type="button" onclick="useSuggestion(this)">{{ question }}</button>
+        {% endfor %}
+      </div>
+      <div class="footer-note">CodeAlpha AI Internship Project · Task 2</div>
+    </aside>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <div class="bot-avatar">S</div>
+        <div><b>SmartFAQ Assistant</b><small>College & student information</small></div>
+        <button class="clear-btn" onclick="clearChat()" title="Clear conversation">↻ <span>Clear</span></button>
+      </div>
+      <div class="messages" id="messages">
+        <div class="message-row bot-row">
+          <div class="bot-avatar small">S</div>
+          <div class="bubble-wrap"><div class="sender">SMARTFAQ</div><div class="bubble">Hello! I'm SmartFAQ. Ask me a question about college admissions, fees, examinations, attendance, placements or student facilities.</div><time>Just now</time></div>
+        </div>
+      </div>
+      <div class="input-area">
+        <div class="input-box">
+          <input id="question" type="text" placeholder="Type your question here..." autocomplete="off" maxlength="500">
+          <button id="sendBtn" onclick="sendQuestion()">Send <span>➤</span></button>
+        </div>
+        <p>SmartFAQ uses a sample FAQ dataset. Confirm important information with your institution.</p>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
